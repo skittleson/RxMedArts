@@ -1,10 +1,15 @@
-JSONEditor.defaults.options.theme = "bootstrap3";
-JSONEditor.defaults.iconlib = 'fontawesome4';
-JSONEditor.defaults.options.disable_collapse = true;
-JSONEditor.defaults.options.disable_edit_json = true;
-JSONEditor.defaults.options.disable_properties = true;
-JSONEditor.defaults.options.disable_array_delete_all_rows = true;
-JSONEditor.defaults.options.prompt_before_delete = false;
+// JSONEditor is only loaded on the transfer/refill/contact form pages
+// (see site.json "extraJs"); guard so this shared bundle doesn't throw on
+// every other page.
+if (typeof JSONEditor !== "undefined") {
+  JSONEditor.defaults.options.theme = "bootstrap3";
+  JSONEditor.defaults.iconlib = 'fontawesome4';
+  JSONEditor.defaults.options.disable_collapse = true;
+  JSONEditor.defaults.options.disable_edit_json = true;
+  JSONEditor.defaults.options.disable_properties = true;
+  JSONEditor.defaults.options.disable_array_delete_all_rows = true;
+  JSONEditor.defaults.options.prompt_before_delete = false;
+}
 
 
 function postMessage(requestModel, endpoint) {

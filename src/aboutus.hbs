@@ -1,10 +1,15 @@
 {{> header}}
+<h1 class="sr-only">About Us</h1>
 <div id="pageBody">
     <div class="container">
         <div class="row">
             <div class="col-sm-3">
-                <img class="img-rounded img-responsive" src="/images/printu.jpg">
-
+                <picture>
+                    <source srcset="/images/printu.webp" type="image/webp">
+                    <img class="img-rounded img-responsive" src="/images/printu.jpg" width="600" height="906"
+                        loading="eager" fetchpriority="high" decoding="async"
+                        alt="Printu, PharmD, pharmacist-owner of Medical Arts Pharmacy">
+                </picture>
             </div>
             <div class="col-sm-8">
                 <h2>Who is your Pharmacist?</h2>
@@ -43,13 +48,25 @@
         </div>
         <div class="row">
             <div class="col-sm-4">
-                <img src="/images/about_us_1.jpg" class="img-responsive img-rounded" />
+                <picture>
+                    <source srcset="/images/about_us_1.webp" type="image/webp">
+                    <img src="/images/about_us_1.jpg" width="600" height="400" loading="lazy"
+                        class="img-responsive img-rounded" alt="Inside Medical Arts Pharmacy" />
+                </picture>
             </div>
             <div class="col-sm-4">
-                <img src="/images/about_us_2.jpg" class="img-responsive img-rounded" />
+                <picture>
+                    <source srcset="/images/about_us_2.webp" type="image/webp">
+                    <img src="/images/about_us_2.jpg" width="1600" height="1068" loading="lazy"
+                        class="img-responsive img-rounded" alt="Medical Arts Pharmacy staff at the counter" />
+                </picture>
             </div>
             <div class="col-sm-4">
-                <img src="/images/about_us_3.jpg" class="img-responsive img-rounded" />
+                <picture>
+                    <source srcset="/images/about_us_3.webp" type="image/webp">
+                    <img src="/images/about_us_3.jpg" width="1600" height="1067" loading="lazy"
+                        class="img-responsive img-rounded" alt="Medical Arts Pharmacy shelves and products" />
+                </picture>
             </div>
         </div>
 

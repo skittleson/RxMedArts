@@ -1,4 +1,5 @@
 {{> header}}
+<h1 class="sr-only">Medical Arts Pharmacy - Independent Pharmacy in La Mesa, CA</h1>
 <div id="pageBody">
     <div class="container">
         <div class="row paddingTopMobile visible-xs">
@@ -78,15 +79,16 @@
         <div class="row ">
             <div class="col-md-7">
                 <iframe width="100%" height="350" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
+                    loading="lazy" title="Map to Medical Arts Pharmacy"
                     src="https://maps.google.com/maps?f=q&amp;source=embed&amp;hl=en&amp;geocode=&amp;q=Medical+Arts+Pharmacy,+Health+Center+Circle,+La+Mesa,+CA+91942,+United+states&amp;ie=UTF8&amp;z=16&amp;iwloc=A&amp;output=embed"
                     class="img-rounded"></iframe>
             </div>
             <div class="col-md-5">
-                <h2> <i class="fa fa-map-marker"></i> Location</h1>
+                <h2> <i class="fa fa-map-marker" aria-hidden="true"></i> Location</h2>
                     <p>We are conveniently located at <address>8851 Center Dr. #110, La Mesa, CA 91942</address> next to
                         the freeway's I-8 and I-125.</p>
 
-                    <h2> <i class="fa fa-clock-o"></i> Hours</h2>
+                    <h2> <i class="fa fa-clock-o" aria-hidden="true"></i> Hours</h2>
                     <p>9am to 5:00pm Mon-Fri</p>
                     <span class="text-success">Se habla español</span>
             </div>
@@ -115,14 +117,26 @@
 
                     <div class="carousel-inner img-rounded" role="listbox">
                         <div class="item active">
-                            <img src="images/01_carousel.jpg"
-                                alt="In front of Medical Arts Pharmacy, across the street">
+                            <picture>
+                                <source srcset="/images/01_carousel.webp" type="image/webp">
+                                <img src="/images/01_carousel.jpg" width="800" height="530"
+                                    loading="eager" fetchpriority="high" decoding="async"
+                                    alt="In front of Medical Arts Pharmacy, across the street">
+                            </picture>
                         </div>
                         <div class="item">
-                            <img src="images/02_carousel.jpg" alt="Inside of Medical Arts Pharmacy">
+                            <picture>
+                                <source srcset="/images/02_carousel.webp" type="image/webp">
+                                <img src="/images/02_carousel.jpg" width="1600" height="1060"
+                                    loading="lazy" alt="Inside of Medical Arts Pharmacy">
+                            </picture>
                         </div>
                         <div class="item">
-                            <img src="images/03_carousel.jpg" alt="Building close up of Medical Arts Pharmacy">
+                            <picture>
+                                <source srcset="/images/03_carousel.webp" type="image/webp">
+                                <img src="/images/03_carousel.jpg" width="800" height="530"
+                                    loading="lazy" alt="Building close up of Medical Arts Pharmacy">
+                            </picture>
                         </div>
                     </div>
 

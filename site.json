@@ -14,13 +14,16 @@
     "region": "CA",
     "postalCode": "91942",
     "submissionEndpoint": "https://befy7j1xr4.execute-api.us-east-1.amazonaws.com/prod",
-    "siteKey": "6LdplZYUAAAAAHS7TbOji-sRiEZT2BUspk9MsgMj"
+    "siteKey": "6LdplZYUAAAAAHS7TbOji-sRiEZT2BUspk9MsgMj",
+    "gaMeasurementId": "G-G5LNBMF3FN"
   },
   "js": [
     "src/js/0_jquery.min.js",
     "node_modules/bootstrap/dist/js/bootstrap.js",
-    "node_modules/@json-editor/json-editor/dist/jsoneditor.js",
     "src/js/util.js"
+  ],
+  "extraJs": [
+    "node_modules/@json-editor/json-editor/dist/jsoneditor.js"
   ],
   "css": [
     "node_modules/bootstrap/dist/css/bootstrap.css",
@@ -31,16 +34,21 @@
   "assets": [
   ],
   "pages": [
-    { "file": "index.hbs", "title": "Medical Arts Pharmacy" },
+    {
+      "file": "index.hbs",
+      "title": "Medical Arts Pharmacy | Independent Pharmacy in La Mesa, CA",
+      "desc": "Medical Arts Pharmacy is an independent pharmacy in La Mesa, CA offering prescription refills, transfers, free local delivery and personalized, bilingual pharmacist service."
+    },
     {
       "file": "aboutus.hbs",
       "keywords": "independent alternative,printu patel,ucla",
-      "title": "About Us"
+      "title": "About Us",
+      "desc": "Meet Printu, PharmD, the pharmacist-owner of Medical Arts Pharmacy in La Mesa, CA, and learn why our independent, personalized service beats the big chain pharmacies."
     },
     {
       "file": "contactus.hbs",
       "keywords": "contact,contact us,medical arts pharmacy",
-      "desc": "Contact us via phone or by submitting this contact us form in prescriptions, suggestions, or customer service.",
+      "desc": "Contact Medical Arts Pharmacy in La Mesa, CA by phone, social media, or our online contact form for prescriptions, suggestions, or customer service.",
       "title": "Contact Us"
     },
     {
@@ -49,14 +57,31 @@
       "keywords": "insurance,prescription,workers comp",
       "title": "Insurance"
     },
-    { "file": "ourservices.hbs", "title": "Our Services" },
-    { "file": "privacy.hbs", "title": "Privacy" },
-    { "file": "resources.hbs", "title": "Resources" },
-    { "file": "transfer.hbs", "title": "Transfer Prescription" },
+    {
+      "file": "ourservices.hbs",
+      "title": "Our Services",
+      "desc": "Explore Medical Arts Pharmacy's services: most insurance accepted, competitive pricing, free local delivery, medication refill sync, vaccinations and more."
+    },
+    {
+      "file": "privacy.hbs",
+      "title": "Privacy",
+      "desc": "Read Medical Arts Pharmacy's HIPAA Notice of Privacy Practices describing how your protected health information (PHI) is used and disclosed."
+    },
+    {
+      "file": "resources.hbs",
+      "title": "Resources",
+      "desc": "Health resources from Medical Arts Pharmacy: blood sugar and blood pressure trackers, plus trusted links on diabetes, asthma, heart health and more."
+    },
+    {
+      "file": "transfer.hbs",
+      "title": "Transfer Prescription",
+      "desc": "Transfer your prescription to Medical Arts Pharmacy online in minutes, or call (619) 461-8551 and our technicians will handle the transfer for you."
+    },
     {
       "file": "refill.hbs",
       "title": "Refill Prescription",
-      "keywords": "refill prescription,prescription"
+      "keywords": "refill prescription,prescription",
+      "desc": "Refill your prescription online at Medical Arts Pharmacy for same-day in-store pickup or delivery in La Mesa, El Cajon, Santee and surrounding areas."
     }
   ]
 }

@@ -158,7 +158,16 @@ html {
     font-family: 'Open Sans';
     font-style: normal;
     font-weight: 400;
-    src: local('Open Sans'), local('OpenSans'), url(/fonts/opensans.woff) format('woff');
+    font-display: swap;
+    src: url(/fonts/opensans-regular.woff2) format('woff2');
+}
+
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(/fonts/opensans-bold.woff2) format('woff2');
 }
 
 blockquote {

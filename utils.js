@@ -2,6 +2,7 @@ const handlebars = require("handlebars");
 const path = require("path");
 const fs = require("fs");
 const uglify = require("uglify-js");
+const CleanCSS = require("clean-css");
 
 var concat = require("concat-files");
 /**
@@ -14,6 +15,10 @@ function saveHandlebarsToHtml(inFile, outFile, data) {
   const template = handlebars.compile(source, { strict: true });
   ensureDirectoryExistence(outFile);
   fs.writeFileSync(outFile, template(data), {});
+}
+
+function folderForPage(page) {
+  return page.file === "index.hbs" ? "" : page.file.replace(".hbs", "");
 }
 
 module.exports.buildSiteFromJson = function buildSiteFromJson(json, src, dest) {
@@ -32,8 +37,12 @@ module.exports.buildSiteFromJson = function buildSiteFromJson(json, src, dest) {
   });
   registerPartials(partials);
   store.pages.forEach((page) => {
-    const pageKeyValue = Object.assign(store.site, page);
-    const folder = page.file.replace(".hbs", "");
+    const folder = folderForPage(page);
+    // Canonical, absolute, trailing-slash URL for this specific page (used for
+    // <link rel="canonical">, og:url, twitter:url and JSON-LD) so every page
+    // declares its own identity instead of all pages pointing at the site root.
+    const pageUrl = folder ? `${store.site.url}/${folder}/` : `${store.site.url}/`;
+    const pageKeyValue = Object.assign({}, store.site, page, { pageUrl });
     let saveToPath = `${dest}/${folder}/index.html`;
     if (page.file === "index.hbs") {
       saveToPath = `${dest}/index.html`;
@@ -41,18 +50,27 @@ module.exports.buildSiteFromJson = function buildSiteFromJson(json, src, dest) {
     saveHandlebarsToHtml(`${src}/${page.file}`, saveToPath, pageKeyValue);
   });
 
-  let siteMap = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.schema.org/schemas/sitemap/0.9">`;
+  const today = new Date().toISOString().slice(0, 10);
+  let siteMap = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
   store.pages.forEach((page) => {
-    let folder = page.file.replace(".hbs", "");
+    const folder = folderForPage(page);
     let priority = 0.8;
+    let changefreq = "monthly";
     if (page.file === "index.hbs") {
       priority = 1.0;
-      folder = "";
+      changefreq = "weekly";
     }
-    siteMap += `<url><loc>${store.site.url}/${folder}</loc><priority>${priority}</priority></url>`;
+    const loc = folder ? `${store.site.url}/${folder}/` : `${store.site.url}/`;
+    siteMap += `<url><loc>${loc}</loc><lastmod>${today}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
   });
   siteMap += "</urlset>";
   fs.writeFileSync(`${dest}/sitemap.xml`, siteMap);
+
+  const robotsTxt = `User-agent: *
+Allow: /
+Sitemap: ${store.site.url}/sitemap.xml
+`;
+  fs.writeFileSync(`${dest}/robots.txt`, robotsTxt);
 
   let jsc = [];
   store.js.forEach((file) => {
@@ -61,16 +79,28 @@ module.exports.buildSiteFromJson = function buildSiteFromJson(json, src, dest) {
   });
   concat(jsc, `${dest}/js/site.js`, function (err) {
     if (err) throw err;
-    // jsc.forEach((file) => {
-    //   console.log(file);
-    //   fs.unlink(file);
-    // });
-    // jsc.forEach(file => {
-    //   fs.unlink(file);
-    // });
   });
 
-  concat(store.css, `${dest}/css/site.css`);
+  // Heavy, page-specific libraries (e.g. the form-builder JSONEditor used
+  // only by the transfer/refill/contact forms) are bundled separately so
+  // pages that don't need them don't ship the extra bytes. Cache-busting
+  // uses the same `staticRandom` query string as the CSS bundle below.
+  if (Array.isArray(store.extraJs)) {
+    store.extraJs.forEach((file) => {
+      const outName = path.basename(file).replace(/\.js$/, "");
+      compressJs(file, `${dest}/js/${outName}.js`);
+    });
+  }
+
+  const cssSource = store.css
+    .map((file) => fs.readFileSync(file, "utf8"))
+    .join("\n");
+  const minifiedCss = new CleanCSS({}).minify(cssSource);
+  if (minifiedCss.errors.length) {
+    throw new Error(minifiedCss.errors.join("\n"));
+  }
+  ensureDirectoryExistence(`${dest}/css/site.css`);
+  fs.writeFileSync(`${dest}/css/site.css`, minifiedCss.styles);
 };
 
 function ensureDirectoryExistence(filePath) {

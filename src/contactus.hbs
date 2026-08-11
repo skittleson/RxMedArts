@@ -3,16 +3,26 @@
     <div class="container">
         <div class="row">
             <div class="col-sm-6">
-                <img class="img-rounded img-responsive" src="/images/Contact_US.jpg">
+                <picture>
+                    <source srcset="/images/Contact_US.webp" type="image/webp">
+                    <img class="img-rounded img-responsive" src="/images/Contact_US.jpg" width="800" height="400"
+                        loading="eager" fetchpriority="high" decoding="async"
+                        alt="Medical Arts Pharmacy team ready to help">
+                </picture>
             </div>
             <div class="col-sm-6">
-                <img class="img-rounded img-responsive" src="/images/Contact_US2.jpg">
+                <picture>
+                    <source srcset="/images/Contact_US2.webp" type="image/webp">
+                    <img class="img-rounded img-responsive" src="/images/Contact_US2.jpg" width="800" height="400"
+                        loading="eager" decoding="async"
+                        alt="Medical Arts Pharmacy storefront and entrance">
+                </picture>
             </div>
         </div>
 
         <div class="row">
             <div class="col-sm-6">
-                <h2>Connect With {{name}}</h2>
+                <h1>Connect With {{name}}</h1>
                 <p>You may contact us by using the form on this page or any of the ways below:</p>
                 <ul class="fa-ul">
                     <li><i class="fa-li fa-lg fa fa-phone"></i>Phone: {{nicePhone}}</li>
@@ -56,6 +66,7 @@
     </div>
 </div>
 {{> footer}}
+<script src="/js/jsoneditor.js?random={{staticRandom}}"></script>
 <script>
     
     // Initialize the editor with a JSON schema

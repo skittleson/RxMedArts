@@ -34,12 +34,17 @@
                 {{> editorElements}}
             </div>
             <div class="col-sm-6 hidden-xs ">
-                <img src="/images/pills.jpg" class="img-responsive img-rounded pull-right">
+                <picture>
+                    <source srcset="/images/pills.webp" type="image/webp">
+                    <img src="/images/pills.jpg" width="160" height="120" loading="lazy"
+                        class="img-responsive img-rounded pull-right" alt="Prescription pills">
+                </picture>
             </div>
         </div>
     </div>
 </div>
 {{> footer}}
+<script src="/js/jsoneditor.js?random={{staticRandom}}"></script>
 <script>
     document.querySelector('#chbPrivacyPolicy').addEventListener('change', function(evt){
         document.querySelector("#btnSubmit").disabled = !evt.srcElement.checked;

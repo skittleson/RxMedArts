@@ -4,9 +4,15 @@
     <div class="container">
         <div class="row">
             <div class="col-sm-4">
-                <img src="/images/refill.jpg" class="img-responsive img-rounded">
+                <picture>
+                    <source srcset="/images/refill.webp" type="image/webp">
+                    <img src="/images/refill.jpg" width="800" height="530" loading="eager"
+                        fetchpriority="high" decoding="async"
+                        class="img-responsive img-rounded" alt="Refill your prescription at Medical Arts Pharmacy">
+                </picture>
             </div>
             <div class="col-sm-8">
+                <h1>Refill Prescription</h1>
                 <p class="text-justify">
                     Please fill out the form below to refill your prescription. Orders will be processed within the hour
                     and will be available for in store pick up. If delivery is requested, it will be included for the
@@ -38,12 +44,17 @@
                 {{> editorElements}}
             </div>
             <div class="col-sm-6 hidden-xs ">
-                <img src="/images/pills.jpg" class="img-responsive img-rounded pull-right">
+                <picture>
+                    <source srcset="/images/pills.webp" type="image/webp">
+                    <img src="/images/pills.jpg" width="160" height="120" loading="lazy"
+                        class="img-responsive img-rounded pull-right" alt="Prescription pills">
+                </picture>
             </div>
         </div>
     </div>
 </div>
 {{> footer}}
+<script src="/js/jsoneditor.js?random={{staticRandom}}"></script>
 <script>
     document.querySelector('#chbPrivacyPolicy').addEventListener('change', function (evt) {
         document.querySelector("#btnSubmit").disabled = !evt.srcElement.checked;
