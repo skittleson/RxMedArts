@@ -68,6 +68,7 @@ module.exports.buildSiteFromJson = function buildSiteFromJson(json, src, dest) {
 
   const robotsTxt = `User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-train=no, ai-input=no
 Sitemap: ${store.site.url}/sitemap.xml
 `;
   fs.writeFileSync(`${dest}/robots.txt`, robotsTxt);

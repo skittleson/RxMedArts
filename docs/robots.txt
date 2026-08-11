@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Content-Signal: search=yes, ai-train=no, ai-input=no
 Sitemap: https://rxmedarts.com/sitemap.xml

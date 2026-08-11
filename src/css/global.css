@@ -87,21 +87,21 @@ v.	Darker - 6B7D09
 }
 
 .btn-success {
-    background-color: #3AB54A !important;
+    background-color: #237A30 !important;
 }
 
 .btn-success:hover {
-    background-color: #2e903b !important;
+    background-color: #1c6025 !important;
 }
 
 a,
 .btn-link {
-    color: #3AB54A;
+    color: #237A30;
 }
 
 a:hover,
 .btn-link:hover {
-    color: #2e903b;
+    color: #1c6025;
 }
 
 .panel-default .panel-heading {
@@ -110,12 +110,12 @@ a:hover,
 }
 
 h1 {
-    color: #3AB54A;
+    color: #237A30;
 }
 
 h2,
 h3 {
-    color: #00A8CA;
+    color: #00758D;
 }
 
 .panel-title {
@@ -223,12 +223,21 @@ ul.servicesUl li:before {
     font-family: 'FontAwesome';
     content: '\f00c';
     padding-right: 7px;
-    color: #3AB54A;
+    color: #237A30;
     font-size: 115%;
 }
 
 .carousel-inner .item img {
     width: 100%;
+    height: auto;
+}
+
+/* Images now carry explicit width/height attributes (to reserve layout space
+   and avoid CLS). Without this, any rule that sets only width -- like the
+   carousel's width:100% -- would let the height attribute apply verbatim and
+   squash the image. Keep every responsive image proportional. */
+img[width][height] {
+    height: auto;
 }
 
 .contact-bar .phone-title {
@@ -246,6 +255,21 @@ ul.servicesUl li:before {
 
 .underline-href a {
     text-decoration: underline;
+}
+
+/* Links inside body copy need a non-color distinguisher (axe:
+   link-in-text-block) since our link color doesn't differ enough from
+   surrounding paragraph text to rely on color alone. */
+#pageBody p a,
+#pageBody li a,
+.form-group label a {
+    text-decoration: underline;
+}
+
+/* Bootstrap's default .help-block color (#737373) fails 4.5:1 against the
+   #f5f5f5 .well background JSONEditor renders forms into. */
+.well .help-block {
+    color: #595959;
 }
 
 @media (min-width: 768px) {

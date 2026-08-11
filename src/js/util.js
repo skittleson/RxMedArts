@@ -12,7 +12,11 @@ if (typeof JSONEditor !== "undefined") {
 }
 
 
-function postMessage(requestModel, endpoint) {
+// Note: deliberately NOT named `postMessage` -- a global function with that
+// name overwrites window.postMessage, breaking cross-frame messaging used
+// internally by the Google Translate widget and reCAPTCHA iframes (this was
+// the source of stray "[object MessagePort]/form" 404/405 console errors).
+function submitFormRequest(requestModel, endpoint) {
   return fetch(endpoint + "/form", {
     method: "POST",
     mode: "no-cors",
@@ -34,6 +38,44 @@ function initEditorFormRequest(
   formName,
   siteKey
 ) {
+  // JSONEditor's bootstrap3 theme renders a visible <label class="control-label">
+  // next to each input/select/textarea, but never links them via id/for, so
+  // screen readers announce the fields as unlabeled. Assign a stable id to
+  // each field and point its sibling label at it. Re-run on every "change"
+  // (cheap: skips fields that already have an id) since array rows like
+  // "Prescriptions" add new fields dynamically after the initial render.
+  var labelLinkCounter = 0;
+  function linkJsonEditorLabels(root) {
+    root.querySelectorAll(".form-group").forEach(function (group) {
+      var field = group.querySelector("input, select, textarea");
+      var label = group.querySelector("label.control-label");
+      if (!field || !label || field.id) {
+        return;
+      }
+      field.id = "jsonEditorField" + labelLinkCounter++;
+      label.htmlFor = field.id;
+    });
+  }
+
+  // JSONEditor hardcodes its object/array section titles as <h3>, which lands
+  // directly under the page <h1> with no <h2> in between -- an invalid heading
+  // order (axe: heading-order). These aren't real document headings, just
+  // visual group labels, so neutralize their heading semantics with
+  // role="presentation" while keeping the bold styling.
+  function neutralizeEditorHeadings(root) {
+    root.querySelectorAll("h3:not([role])").forEach(function (h) {
+      h.setAttribute("role", "presentation");
+    });
+  }
+
+  var editorRoot = document.querySelector(editorElementId);
+  linkJsonEditorLabels(editorRoot);
+  neutralizeEditorHeadings(editorRoot);
+  editor.on("ready", function () {
+    linkJsonEditorLabels(editorRoot);
+    neutralizeEditorHeadings(editorRoot);
+  });
+
   window.gToken = "";
   grecaptcha.ready(function() {
     grecaptcha.execute(siteKey, { action: formName }).then(
@@ -47,6 +89,8 @@ function initEditorFormRequest(
   });
   editor.on("change", function() {
     editor.validate();
+    linkJsonEditorLabels(editorRoot);
+    neutralizeEditorHeadings(editorRoot);
   });
   document.querySelector(btnElementId).addEventListener("click", function() {
     var errors = editor.validate();
@@ -61,7 +105,7 @@ function initEditorFormRequest(
       form.form = formName;
       form.clientSubmissionDate = Date.now();
       form.token = window.gToken;
-      postMessage(form, endpoint)
+      submitFormRequest(form, endpoint)
         .then(function() {
           document.querySelector(thankYouElementId).style.display = "block";
           editor.destroy();
