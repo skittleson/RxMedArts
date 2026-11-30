@@ -41,8 +41,8 @@ v.	Darker - 6B7D09
 }
 
 #simpleNav {
-    -moz-border-radius: 7px;
-    border-radius: 7px;
+    -moz-border-radius: 9px;
+    border-radius: 9px;
     border: 1px solid #e8e8e8;
     background-color: #0F427D;
     margin-bottom: 1%;
@@ -105,8 +105,16 @@ a:hover,
 }
 
 .panel-default .panel-heading {
-    background-color: #808080;
-    color: white;
+    background-color: #eef3f8;
+    color: #003871;
+    border-bottom: 1px solid #d9e3ee;
+    font-weight: 700;
+}
+.panel {
+    border: 1px solid #e3e8ee;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    overflow: hidden;
 }
 
 h1 {
@@ -392,3 +400,35 @@ img[width][height] {
 
 .table { width: 100% !important }
 .json-editor-btntype-add > span { display: none; }
+
+.hero-band {
+    background: linear-gradient(120deg, #0F427D, #00758D);
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: 8px;
+    margin-top: 2%;
+}
+.hero-title { color: #fff; font-size: 32px; margin: 0 0 8px; }
+.hero-sub { font-size: 18px; opacity: 0.92; margin: 0 0 20px; }
+.hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-hero-secondary { background: #fff; color: #003871; }
+.btn-hero-secondary:hover, .btn-hero-secondary:focus { background: #eef3f8; color: #003871; }
+.service-cards { padding-top: 24px; }
+.svc-card {
+    background: #fff;
+    border: 1px solid #e3e8ee;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    padding: 24px;
+    text-align: center;
+    height: 100%;
+}
+.svc-medal {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #eef3f8; color: #003871; font-size: 24px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+}
+.svc-card h3 { margin: 0 0 8px; color: #003871; }
+.svc-card p { color: #555; font-size: 14px; }
