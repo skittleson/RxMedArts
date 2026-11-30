@@ -467,3 +467,42 @@ img[width][height] {
         flex: 1 1 0;
     }
 }
+
+.btn-hero-secondary {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+}
+.btn-hero-secondary:hover,
+.btn-hero-secondary:focus {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+.benefit-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    background: #eef3f8;
+    color: #003871;
+    border: 1px solid #d9e3ee;
+    border-radius: 8px;
+    padding: 10px 16px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.benefit-bar i { color: #237A30; margin-right: 6px; }
+
+#pageBody .form-control {
+    min-height: 46px;
+    font-size: 16px;
+    border-radius: 6px;
+}
+#pageBody select.form-control {
+    padding: 8px 12px;
+}
+#pageBody .control-label,
+#pageBody .form-group label {
+    font-size: 15px;
+}
