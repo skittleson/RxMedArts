@@ -453,6 +453,10 @@ img[width][height] {
     font-size: 28px;
 }
 
+.page-hero h1 {
+    color: #fff;
+}
+
 @media (min-width: 768px) {
     .service-cards {
         display: flex;
