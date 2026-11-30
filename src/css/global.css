@@ -438,7 +438,7 @@ img[width][height] {
     color: #fff;
     padding: 22px 24px;
     border-radius: 8px;
-    margin: 2% 0 0;
+    margin: 2% 0 2%;
 }
 .page-hero-eyebrow {
     display: block;
