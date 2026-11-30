@@ -53,44 +53,7 @@
     <meta name="twitter:image" content="{{url}}/images/logo.png" />
     <title>{{title}}</title>
     <link href="/css/site.css?random={{staticRandom}}" rel="stylesheet">
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Pharmacy",
-        "name": "{{name}}",
-        "url": "{{url}}/",
-        "image": "{{url}}/images/logo.png",
-        "logo": "{{url}}/images/logo.png",
-        "telephone": "{{nicePhone}}",
-        "priceRange": "$$",
-        "currenciesAccepted": "USD",
-        "paymentAccepted": "Cash, Credit Card",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "{{address}}",
-            "addressLocality": "{{city}}",
-            "addressRegion": "{{region}}",
-            "postalCode": "{{postalCode}}",
-            "addressCountry": "US"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": {{lat}},
-            "longitude": {{long}}
-        },
-        "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "09:00",
-            "closes": "17:00"
-        },
-        "sameAs": [
-            "https://www.facebook.com/rxmedarts",
-            "https://twitter.com/rxmedarts",
-            "http://www.yelp.com/biz/medical-arts-pharmacy-la-mesa"
-        ]
-    }
-    </script>
+    <script type="application/ld+json">{{{jsonLd}}}</script>
 </head>
 
 <body>

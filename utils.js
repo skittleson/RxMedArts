@@ -21,6 +21,117 @@ function folderForPage(page) {
   return page.file === "index.hbs" ? "" : page.file.replace(".hbs", "");
 }
 
+const schemaTypeByFile = {
+  "index.hbs": "Pharmacy",
+  "ourservices.hbs": "MedicalWebPage",
+  "insurance.hbs": "MedicalWebPage",
+  "refill.hbs": "MedicalWebPage",
+  "transfer.hbs": "MedicalWebPage",
+  "aboutus.hbs": "AboutPage",
+  "contactus.hbs": "ContactPage",
+  "resources.hbs": "CollectionPage",
+  "privacy.hbs": "MedicalWebPage"
+};
+
+// Full pharmacy data shared by every page's JSON-LD, built once and reused.
+function pharmacyData(site) {
+  return {
+    image: `${site.url}/images/logo.png`,
+    logo: `${site.url}/images/logo.png`,
+    telephone: site.nicePhone,
+    priceRange: "$$",
+    currenciesAccepted: "USD",
+    paymentAccepted: "Cash, Credit Card",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.address,
+      addressLocality: site.city,
+      addressRegion: site.region,
+      postalCode: site.postalCode,
+      addressCountry: "US"
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: Number(site.lat),
+      longitude: Number(site.long)
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "17:00"
+    },
+    sameAs: [
+      "https://www.facebook.com/rxmedarts",
+      "https://twitter.com/rxmedarts",
+      "http://www.yelp.com/biz/medical-arts-pharmacy-la-mesa"
+    ]
+  };
+}
+
+// Per-page schema.org JSON-LD: a typed WebPage node, a BreadcrumbList and a
+// shared Pharmacy entity referenced by @id so every page self-identifies.
+function buildJsonLd(site, page, pageUrl) {
+  const pharmacy = pharmacyData(site);
+  const pharmacyId = `${site.url}/#pharmacy`;
+  const type = schemaTypeByFile[page.file] || "WebPage";
+  const node = {
+    "@type": type,
+    "@id": pageUrl,
+    url: pageUrl,
+    name: page.title || site.title,
+    description: page.desc || site.desc,
+    inLanguage: "en",
+    isPartOf: { "@id": pharmacyId },
+    about: { "@id": pharmacyId },
+    breadcrumb: { "@id": `${pageUrl}#breadcrumb` }
+  };
+  if (type === "Pharmacy") {
+    Object.assign(node, pharmacyData(site));
+  }
+  const breadcrumbs = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: `${site.url}/`
+    }
+  ];
+  if (pageUrl !== `${site.url}/`) {
+    breadcrumbs.push({
+      "@type": "ListItem",
+      position: 2,
+      name: page.title,
+      item: pageUrl
+    });
+  }
+  return JSON.stringify(
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        node,
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${pageUrl}#breadcrumb`,
+          itemListElement: breadcrumbs
+        },
+        Object.assign(
+          {
+            "@type": "Pharmacy",
+            "@id": pharmacyId,
+            name: site.name,
+            url: `${site.url}/`,
+            telephone: site.nicePhone
+          },
+          { address: pharmacy.address }
+        )
+      ]
+    },
+    null,
+    0
+  );
+}
+
 module.exports.buildSiteFromJson = function buildSiteFromJson(json, src, dest) {
   var store = JSON.parse(json);
   if (!store.site) {
@@ -42,7 +153,10 @@ module.exports.buildSiteFromJson = function buildSiteFromJson(json, src, dest) {
     // <link rel="canonical">, og:url, twitter:url and JSON-LD) so every page
     // declares its own identity instead of all pages pointing at the site root.
     const pageUrl = folder ? `${store.site.url}/${folder}/` : `${store.site.url}/`;
-    const pageKeyValue = Object.assign({}, store.site, page, { pageUrl });
+    const pageKeyValue = Object.assign({}, store.site, page, {
+      pageUrl,
+      jsonLd: buildJsonLd(store.site, page, pageUrl)
+    });
     let saveToPath = `${dest}/${folder}/index.html`;
     if (page.file === "index.hbs") {
       saveToPath = `${dest}/index.html`;

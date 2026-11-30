@@ -30,7 +30,7 @@
     "node_modules/font-awesome/css/font-awesome.min.css",
     "src/css/global.css"
   ],
-  "partials": ["header.hbs", "footer.hbs", "editorElements.hbs"],
+  "partials": ["header.hbs", "footer.hbs", "editorElements.hbs", "pageHero.hbs"],
   "assets": [
   ],
   "pages": [

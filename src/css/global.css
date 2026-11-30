@@ -432,3 +432,34 @@ img[width][height] {
 }
 .svc-card h3 { margin: 0 0 8px; color: #003871; }
 .svc-card p { color: #555; font-size: 14px; }
+
+.page-hero {
+    background: linear-gradient(120deg, #0F427D, #00758D);
+    color: #fff;
+    padding: 22px 24px;
+    border-radius: 8px;
+    margin: 2% 0 0;
+}
+.page-hero-eyebrow {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 12px;
+    opacity: 0.85;
+}
+.page-hero-title {
+    color: #fff;
+    margin: 4px 0 0;
+    font-size: 28px;
+}
+
+@media (min-width: 768px) {
+    .service-cards {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .service-cards > .col-sm-4 {
+        display: flex;
+        flex: 1 1 0;
+    }
+}
