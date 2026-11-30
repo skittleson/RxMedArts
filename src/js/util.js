@@ -12,6 +12,26 @@ if (typeof JSONEditor !== "undefined") {
 }
 
 
+// GA4 custom events. gtag is defined by the snippet in footer.hbs, which
+// loads after this bundle, so guard: events only ever fire from user
+// interaction, by which time gtag exists, but a defensive check costs nothing.
+function trackGaEvent(eventName, params) {
+  if (typeof gtag === "function") {
+    gtag("event", eventName, params || {});
+  }
+}
+
+// The phone number is the site's most likely conversion (GA shows /contactus
+// with a ~3s stay: people glance at the number and dial). GA4's enhanced
+// measurement outbound-click tracking is off, so track tel: link clicks with
+// one delegated listener for the whole document.
+document.addEventListener("click", function (e) {
+  var link = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+  if (link) {
+    trackGaEvent("phone_call_click", { page_path: location.pathname });
+  }
+});
+
 // Note: deliberately NOT named `postMessage` -- a global function with that
 // name overwrites window.postMessage, breaking cross-frame messaging used
 // internally by the Google Translate widget and reCAPTCHA iframes (this was
@@ -107,10 +127,12 @@ function initEditorFormRequest(
       form.token = window.gToken;
       submitFormRequest(form, endpoint)
         .then(function() {
+          trackGaEvent("form_submit", { form_id: formName });
           document.querySelector(thankYouElementId).style.display = "block";
           editor.destroy();
         })
         .catch(function(error) {
+          trackGaEvent("form_submit_error", { form_id: formName });
           editor.enable();
           document.querySelector(editorElementId).style.display = "block";
           alert(
