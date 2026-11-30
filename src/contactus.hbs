@@ -90,19 +90,11 @@
                     minLength: 10,
                     maxLength: 150,
                 },
-                Subject: {
-                    type: "string",
-                    enum: [
-                        "Request",
-                        "Suggestions",
-                        "Customer Service",
-                        "Other"
-                    ]
-                },
                 Message: {
                     type: "string",
                     format: "textarea",
-                    minLength: 20,
+                    description: "How can we help? Please don't include personal health details.",
+                    minLength: 5,
                     maxLength: 250,
                 }
             }

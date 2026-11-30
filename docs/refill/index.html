@@ -11,7 +11,7 @@
     <meta name="Rating" content="General" />
     <meta name="Robots" content="INDEX,FOLLOW" />
     <meta name="author" content="Medical Arts Pharmacy" />
-    <meta name="copyright" content="Copyright Medical Arts Pharmacy - 2023" />
+    <meta name="copyright" content="Copyright Medical Arts Pharmacy - 2026" />
     <meta name="Revisit-after" content="31 Days" />
     <meta name="google-site-verification" content="DLCgiLHl0joUGlbwFuNs8xxXGoj8po_42UVRvuzogDE" />
     <meta name="google-translate-customization" content="939f14ca9eadf8a5-abc1b097d52478f7-g0354f89afecccfcd-11" />
@@ -52,7 +52,7 @@
     <meta name="twitter:description" content="Refill your prescription online at Medical Arts Pharmacy for same-day in-store pickup or delivery in La Mesa, El Cajon, Santee and surrounding areas." />
     <meta name="twitter:image" content="https://rxmedarts.com/images/logo.png" />
     <title>Refill Prescription</title>
-    <link href="/css/site.css?random=213137256" rel="stylesheet">
+    <link href="/css/site.css?random=612372644" rel="stylesheet">
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MedicalWebPage","@id":"https://rxmedarts.com/refill/","url":"https://rxmedarts.com/refill/","name":"Refill Prescription","description":"Refill your prescription online at Medical Arts Pharmacy for same-day in-store pickup or delivery in La Mesa, El Cajon, Santee and surrounding areas.","inLanguage":"en","isPartOf":{"@id":"https://rxmedarts.com/#pharmacy"},"about":{"@id":"https://rxmedarts.com/#pharmacy"},"breadcrumb":{"@id":"https://rxmedarts.com/refill/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://rxmedarts.com/refill/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rxmedarts.com/"},{"@type":"ListItem","position":2,"name":"Refill Prescription","item":"https://rxmedarts.com/refill/"}]},{"@type":"Pharmacy","@id":"https://rxmedarts.com/#pharmacy","name":"Medical Arts Pharmacy","url":"https://rxmedarts.com/","telephone":"(619) 461-8551","address":{"@type":"PostalAddress","streetAddress":"8854 Center Dr. #110","addressLocality":"San Diego","addressRegion":"CA","postalCode":"91942","addressCountry":"US"}}]}</script>
 </head>
 
@@ -191,17 +191,17 @@
         </div>
     </div>
 </main>
-<script src="/js/jsoneditor.js?random=213137256"></script>
+<script src="/js/jsoneditor.js?random=612372644"></script>
 <div id="footer">
   <div class="container">
     <div class="row hidden-xs">
       <div class="col-sm-12 text-right">
-        <p><br />&copy; 2023 Medical Arts Pharmacy</p>
+        <p><br />&copy; 2026 Medical Arts Pharmacy</p>
       </div>
     </div>
   </div>
 </div>
-<script src="/js/site.js?random=213137256"></script>
+<script src="/js/site.js?random=612372644"></script>
 <script
   type="text/javascript"
   src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
@@ -231,8 +231,25 @@
             type: "object",
             title: "Refill Prescription",
             no_additional_properties: true,
-            required_by_default: true,
+            required: ["Name", "Phone", "Order", "Prescriptions"],
             properties: {
+                Prescriptions:
+                {
+                    type: "array",
+                    format: "table",
+                    items: {
+                        type: "object",
+                        properties: {
+                            PrescriptionName: {
+                                title: "Prescription Name",
+                                description: "Name as printed on the label (e.g., Amoxicillin 500mg)",
+                                type: "string",
+                                minLength: 5,
+                                maxLength: 50,
+                            }
+                        }
+                    }
+                },
                 Name: {
                     type: "string",
                     format: "name",
@@ -245,40 +262,37 @@
                     minLength: 5,
                     maxLength: 20,
                 },
-                Address: {
-                    title: "Address",
-                    type: "string",
-                    format: "address",
-                    minLength: 5,
-                    maxLength: 50,
-                },
                 Order: {
                     type: "string",
-                    description: 'If delivery, must be within 10 miles of store',
                     enum: [
                         "Pickup",
                         "Delivery"
                     ]
                 },
-                Prescriptions:
-                {
-                    type: "array",
-                    format: "table",
-                    items: {
-                        type: "object",
-                        properties: {
-                            PrescriptionName: {
-                                title: "Prescription Name",
-                                type: "string",
-                                minLength: 5,
-                                maxLength: 50,
-                            }
-                        }
-                    }
+                Address: {
+                    title: "Address",
+                    type: "string",
+                    format: "address",
+                    description: 'Required for delivery only — must be within 10 miles of the store',
+                    minLength: 5,
+                    maxLength: 50,
                 }
-
             }
         }
+    });
+
+    function toggleAddressRow() {
+        var addr = editor.getEditor('root.Address');
+        var order = editor.getEditor('root.Order');
+        if (!addr || !order) { return; }
+        var show = order.getValue() === 'Delivery';
+        var el = addr.container || addr.editor;
+        if (el) { el.style.display = show ? '' : 'none'; }
+        if (!show && addr.getValue()) { addr.setValue(''); }
+    }
+    editor.on('ready', function () {
+        editor.watch('root.Order', toggleAddressRow);
+        toggleAddressRow();
     });
 
 

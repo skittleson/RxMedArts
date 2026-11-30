@@ -70,8 +70,25 @@
             type: "object",
             title: "Refill Prescription",
             no_additional_properties: true,
-            required_by_default: true,
+            required: ["Name", "Phone", "Order", "Prescriptions"],
             properties: {
+                Prescriptions:
+                {
+                    type: "array",
+                    format: "table",
+                    items: {
+                        type: "object",
+                        properties: {
+                            PrescriptionName: {
+                                title: "Prescription Name",
+                                description: "Name as printed on the label (e.g., Amoxicillin 500mg)",
+                                type: "string",
+                                minLength: 5,
+                                maxLength: 50,
+                            }
+                        }
+                    }
+                },
                 Name: {
                     type: "string",
                     format: "name",
@@ -84,40 +101,37 @@
                     minLength: 5,
                     maxLength: 20,
                 },
-                Address: {
-                    title: "Address",
-                    type: "string",
-                    format: "address",
-                    minLength: 5,
-                    maxLength: 50,
-                },
                 Order: {
                     type: "string",
-                    description: 'If delivery, must be within 10 miles of store',
                     enum: [
                         "Pickup",
                         "Delivery"
                     ]
                 },
-                Prescriptions:
-                {
-                    type: "array",
-                    format: "table",
-                    items: {
-                        type: "object",
-                        properties: {
-                            PrescriptionName: {
-                                title: "Prescription Name",
-                                type: "string",
-                                minLength: 5,
-                                maxLength: 50,
-                            }
-                        }
-                    }
+                Address: {
+                    title: "Address",
+                    type: "string",
+                    format: "address",
+                    description: 'Required for delivery only — must be within 10 miles of the store',
+                    minLength: 5,
+                    maxLength: 50,
                 }
-
             }
         }
+    });
+
+    function toggleAddressRow() {
+        var addr = editor.getEditor('root.Address');
+        var order = editor.getEditor('root.Order');
+        if (!addr || !order) { return; }
+        var show = order.getValue() === 'Delivery';
+        var el = addr.container || addr.editor;
+        if (el) { el.style.display = show ? '' : 'none'; }
+        if (!show && addr.getValue()) { addr.setValue(''); }
+    }
+    editor.on('ready', function () {
+        editor.watch('root.Order', toggleAddressRow);
+        toggleAddressRow();
     });
 
 

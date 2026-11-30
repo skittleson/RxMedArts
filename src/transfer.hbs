@@ -62,31 +62,6 @@
             no_additional_properties: true,
             required_by_default: true,
             properties: {
-                Name: {
-                    type: "string",
-                    format: "name",
-                    minLength: 5,
-                    maxLength: 50,
-                },
-                Phone: {
-                    type: "string",
-                    format: "phone",
-                    minLength: 5,
-                    maxLength: 20,
-                },
-                PreviousPharmacy: {
-                    type: "string",
-                    title: 'Previous Pharmacy',
-                    minLength: 5,
-                    maxLength: 50,
-                },
-                PreviousPharmacyPhone: {
-                    type: "string",
-                    format: "phone",
-                    title: 'Previous Pharmacy Phone',
-                    minLength: 5,
-                    maxLength: 20,
-                },
                 Prescriptions:
                 {
                     type: "array",
@@ -102,6 +77,33 @@
                             }
                         }
                     }
+                },
+                PreviousPharmacy: {
+                    type: "string",
+                    title: 'Previous Pharmacy',
+                    description: "Name and location of the pharmacy you're transferring from",
+                    minLength: 5,
+                    maxLength: 50,
+                },
+                PreviousPharmacyPhone: {
+                    type: "string",
+                    format: "phone",
+                    title: 'Previous Pharmacy Phone',
+                    description: "We'll call you and the other pharmacy to complete the transfer.",
+                    minLength: 5,
+                    maxLength: 20,
+                },
+                Name: {
+                    type: "string",
+                    format: "name",
+                    minLength: 5,
+                    maxLength: 50,
+                },
+                Phone: {
+                    type: "string",
+                    format: "phone",
+                    minLength: 5,
+                    maxLength: 20,
                 }
 
             }
